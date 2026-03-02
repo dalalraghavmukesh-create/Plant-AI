@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🌿 Plant Disease Detector</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#2ecc71,#27ae60);
+    text-align:center;
+    color:white;
+}
+
+.container{
+    background:white;
+    color:black;
+    padding:20px;
+    margin:40px auto;
+    width:90%;
+    max-width:400px;
+    border-radius:15px;
+    box-shadow:0px 0px 20px rgba(0,0,0,0.3);
+}
+
+button{
+    background:#27ae60;
+    color:white;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e8449;
+}
+
+img{
+    margin-top:15px;
+    border-radius:10px;
+}
+
+.healthy{
+    color:green;
+    font-weight:bold;
+}
+
+.disease{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+
+<script>
+function previewImage(event){
+    var reader = new FileReader();
+    reader.onload = function(){
+        var img = document.getElementById("preview");
+        img.src = reader.result;
+        img.style.display="block";
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>🌿 AI Plant Disease Detector</h1>
+
+<div class="container">
+
+<form action="/predict" method="post" enctype="multipart/form-data">
+
+<input type="file" name="leaf"
+accept="image/*"
+onchange="previewImage(event)"
+required>
+
+<br><br>
+
+<img id="preview" width="250" style="display:none;">
+
+<br><br>
+
+<button type="submit">🔍 Scan Plant</button>
+
+</form>
+
+{% if prediction %}
+
+<h2 class="{% if 'Healthy' in prediction %}healthy{% else %}disease{% endif %}">
+{{ prediction }}
+</h2>
+
+<img src="/static/{{ image }}" width="250">
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
